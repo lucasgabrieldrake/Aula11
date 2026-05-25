@@ -1,0 +1,22 @@
+CREATE TABLE lj_roupas (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	descrição VARCHAR(255),
+	categoria VARCHAR(255),
+	cor VARCHAR(255),
+	tamanho VARCHAR(255),
+	material VARCHAR(255),
+	preco DECIMAL(10, 2),
+	custo DECIMAL(10, 2),
+	quantidade INT,
+	ano INT,
+);
+
+LOAD DATA INFILE 'C:\\Users\\gabriel.lribeiro\\Documents\\BigData2026.2\\ALGORITIMOS\\AULA_11\\aula11\\loja_roupas'
+INTO TABLE lj_roupas
+FIELDS TERMINATED BY ';'
+OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS
+(descricao, categoria, cor, tamanho, material, preco, custo, quantidade,ano);
+SELECT * FROM lj_roupas;
+SELECT * FROM lj_roupas LIMIT 20;
